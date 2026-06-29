@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xg_lore7 / Frutiger Aero Dream</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;600;700;900&display=swap');
+
+        /* === ФОН С ПЛАВНОЙ СМЕНОЙ (3 картинки, 4 минуты) === */
+        body {
+            margin: 0;
+            padding: 30px;
+            background: linear-gradient(135deg, #a0d8ef 0%, #4b8cc7 70%, #2a6a9e 100%);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            font-family: 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            overflow-x: hidden;
+            user-select: none;
+            position: relative;
+        }
+
+        /* Контейнер для смены фоновых картинок */
+        .bg-slideshow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            /* Плавное перетекание за 3 секунды */
+            transition: opacity 3s ease-in-out;
+            will-change: opacity;
+        }
+        
+        .bg-slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        /* ========================================= */
+        /* === ПАРЯЩИЕ ИКОНКИ (СЛЕВА) === */
+        /* ========================================= */
+        .floating-icons {
+            position: fixed;
+            top: 50%;
+            left: 20px;
+            transform: translateY(-50%);
+            z-index: 3;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .float-icon {
+            width: 90px;
+            height: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.3));
+            animation: floatAnim 6s ease-in-out infinite alternate;
+        }
+
+        .float-icon:nth-child(1) { animation-duration: 5s; animation-delay: 0s; }
+        .float-icon:nth-child(2) { animation-duration: 7s; animation-delay: 1.5s; }
+        .float-icon:nth-child(3) { animation-duration: 6s; animation-delay: 3s; }
+
+        @keyframes floatAnim {
+            0% { transform: translateY(-8px) rotate(-3deg); }
+            100% { transform: translateY(8px) rotate(3deg); }
+        }
+
+        /* === СТЕКЛЯННЫЙ КОНТЕЙНЕР === */
+        .glass-box {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            max-width: 950px;
+            width: 100%;
+            margin: 20px 0;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 30, 60, 0.4), inset 0 0 40px rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            position: relative;
+            z-index: 5;
+        }
+
+        /* === ПУЗЫРЬКИ === */
+        #bubbles-container {
+            position: fixed; top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            pointer-events: none; overflow: hidden;
+            z-index: 2;
+        }
+        .bubble {
+            position: absolute; bottom: -100px;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.5), rgba(100, 200, 255, 0.1));
+            border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 50%;
+            box-shadow: inset -5px -5px 20px rgba(0, 100, 200, 0.2), 0 0 20px rgba(100, 200, 255, 0.3);
+            animation: floatUp linear infinite; transform: translateX(0);
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-120vh) scale(0.5) rotate(360deg); opacity: 0; }
+        }
+
+        /* === ГАДЖЕТЫ === */
+        .ui-top-right {
+            position: fixed; top: 25px; right: 25px;
+            display: flex; flex-direction: column; align-items: flex-end;
+            gap: 12px; z-index: 1000; pointer-events: none;
+        }
+        .ui-top-right > * { pointer-events: auto; }
+
+        /* === ЧАСЫ === */
+        .vista-clock {
+            background: rgba(255, 255, 255, 0.5); backdrop-filter: blur(8px);
+            border-radius: 50px; padding: 10px 25px 10px 20px;
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15), inset 0 0 15px rgba(255,255,255,0.8);
+            display: flex; align-items: center; gap: 15px;
+            font-weight: 600; color: #004a8f; font-size: 18px;
+            transition: transform 0.3s ease;
+        }
+        .vista-clock:hover { transform: scale(1.05); }
+        .clock-icon {
+            width: 40px; height: 40px;
+            background: radial-gradient(circle at 30% 30%, #f4fcff, #b0dbf5);
+            border-radius: 50%; border: 2px solid #fff;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.1); position: relative;
+        }
+        .clock-icon::after {
+            content: ''; position: absolute; top: 50%; left: 50%;
+            width: 2px; height: 12px; background: #004080;
+            transform-origin: bottom center; border-radius: 2px;
+            transform: translate(-50%, -100%) rotate(0deg);
+            animation: tick 60s linear infinite;
+        }
+        .clock-icon::before {
+            content: ''; position: absolute; top: 50%; left: 50%;
+            width: 2px; height: 8px; background: #0066b3;
+            transform-origin: bottom center; border-radius: 2px;
+            transform: translate(-50%, -100%) rotate(0deg);
+            animation: tick 3600s linear infinite;
+        }
+        @keyframes tick { 100% { transform: translate(-50%, -100%) rotate(360deg); } }
+
+        /* === ПЛЕЕР === */
+        .vista-player {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 20px; padding: 12px 16px;
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15), inset 0 0 15px rgba(255,255,255,0.8);
+            display: flex; flex-direction: column; gap: 8px;
+            color: #004a8f; font-weight: 600; width: 240px;
+        }
+        .player-controls-row {
+            display: flex; align-items: center; gap: 10px;
+        }
+        .player-btn {
+            background: linear-gradient(to bottom, #6bc1ff, #2680c2);
+            border: none; border-radius: 50%;
+            width: 30px; height: 30px; color: white;
+            font-size: 14px; cursor: pointer;
+            box-shadow: inset 0 1px 3px rgba(255,255,255,0.5), 0 3px 6px rgba(0,0,0,0.1);
+            transition: 0.2s; display: flex; align-items: center; justify-content: center;
+        }
+        .player-btn:hover { transform: scale(1.1); }
+        .player-btn:active { transform: scale(0.95); }
+        .track-name { font-size: 13px; flex-grow: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        
+        .progress-row { display: flex; align-items: center; gap: 10px; width: 100%; }
+        .time-label { font-size: 11px; color: #005a9e; min-width: 35px; }
+        input[type="range"].seek-bar {
+            -webkit-appearance: none; appearance: none;
+            width: 100%; height: 4px;
+            background: rgba(0, 74, 143, 0.2); border-radius: 5px; outline: none; cursor: pointer;
+        }
+        input[type="range"].seek-bar::-webkit-slider-thumb {
+            -webkit-appearance: none; appearance: none;
+            width: 12px; height: 12px; border-radius: 50%;
+            background: linear-gradient(to bottom, #ffffff, #b0dbf5);
+            border: 1px solid #004a8f; box-shadow: 0 2px 4px rgba(0,0,0,0.2); cursor: pointer;
+        }
+        
+        .vol-row { display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 2px; }
+        .vol-icon { font-size: 12px; }
+        input[type="range"].vol-bar {
+            -webkit-appearance: none; appearance: none;
+            width: 100%; height: 3px; background: rgba(0, 74, 143, 0.2); border-radius: 5px; outline: none; cursor: pointer;
+        }
+        input[type="range"].vol-bar::-webkit-slider-thumb {
+            -webkit-appearance: none; appearance: none;
+            width: 10px; height: 10px; border-radius: 50%;
+            background: #ffffff; border: 1px solid #004a8f; box-shadow: 0 2px 4px rgba(0,0,0,0.2); cursor: pointer;
+        }
+
+        /* === МАЛЕНЬКИЙ ДИСК === */
+        .mini-cd-wrapper { display: flex; justify-content: flex-end; width: 100%; margin-top: 0px; }
+        .mini-cd { width: 100px; height: 100px; pointer-events: none; animation: spinCD 8s linear infinite; filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.4)); }
+        .mini-cd img { width: 100%; height: 100%; object-fit: contain; }
+        @keyframes spinCD { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* === ЛОГОТИП === */
+        .logo-area { text-align: center; margin-bottom: 35px; }
+        .logo-area h1 {
+            margin: 0; font-size: 72px; font-weight: 900; letter-spacing: 4px;
+            background: linear-gradient(to bottom, #ffffff 20%, #6bc1ff 50%, #005ba8 90%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0px 8px 0px rgba(0, 40, 80, 0.3)) drop-shadow(0px 15px 15px rgba(0, 0, 0, 0.2));
+            display: inline-block; padding: 0 30px; transform: perspective(500px) rotateX(3deg);
+        }
+        .logo-sub { margin-top: 10px; font-size: 18px; letter-spacing: 2px; color: #00315c; font-weight: 300; text-shadow: 0 2px 10px rgba(255,255,255,0.6); }
+
+        /* === ФОТОГРАФИИ === */
+        .chaotic-grid {
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 25px; margin-bottom: 35px;
+        }
+        .photo-item {
+            background: rgba(255, 255, 255, 0.85); border-radius: 8px 8px 12px 12px;
+            padding: 8px 8px 25px 8px; box-shadow: 0 8px 25px rgba(0, 30, 50, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+            flex: 0 0 auto; width: 190px;
+        }
+        .photo-item:nth-child(1) { transform: rotate(-6deg) translateY(-15px); }
+        .photo-item:nth-child(2) { transform: rotate(8deg) translateY(10px); width: 210px; }
+        .photo-item:nth-child(3) { transform: rotate(-3deg) translateY(0px); }
+        .photo-item:nth-child(4) { transform: rotate(7deg) translateY(-25px); width: 180px; }
+        .photo-item:nth-child(5) { transform: rotate(-8deg) translateY(15px); }
+        .photo-item:nth-child(6) { transform: rotate(3deg) translateY(-5px); width: 200px; }
+        .photo-item:hover { transform: scale(1.15) rotate(0deg) translateY(0) !important; box-shadow: 0 20px 40px rgba(0, 80, 160, 0.4); z-index: 10; }
+        .photo-item img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; display: block; }
+
+        /* === МАЛЕНЬКАЯ РЕКЛАМА === */
+        .ad-block {
+            background: linear-gradient(135deg, rgba(180, 232, 255, 0.9), rgba(100, 180, 255, 0.9));
+            border-radius: 30px; 
+            padding: 12px 20px;
+            margin: 20px 0 12px 0;
+            display: flex; 
+            flex-wrap: wrap; 
+            align-items: center; 
+            justify-content: space-between;
+            border: 1px solid rgba(255, 255, 255, 0.8); 
+            box-shadow: 0 4px 15px rgba(0, 150, 255, 0.15);
+        }
+        .ad-text h3 { margin: 0 0 2px 0; font-weight: 700; font-size: 16px; color: #003c75; }
+        .ad-text p { margin: 0; font-size: 12px; color: #142d47; }
+        .ad-highlight { font-weight: 700; color: #006d6d; }
+        .ad-btn { background: linear-gradient(to bottom, #5caff5, #2176c2); color: white; padding: 8px 18px; border-radius: 30px; text-decoration: none; font-weight: 700; font-size: 13px; border: 1px solid #0f5a9c; box-shadow: inset 0 2px 5px rgba(255,255,255,0.3), 0 4px 8px rgba(0,0,0,0.1); transition: 0.2s; }
+        .ad-btn:hover { background: linear-gradient(to bottom, #78c2ff, #318ad4); transform: scale(1.05); }
+
+        /* === ВЫДВИЖНАЯ ПАНЕЛЬ === */
+        .info-toggle-wrapper { text-align: center; margin: 5px 0 12px 0; }
+        .info-toggle-btn { background: rgba(255, 255, 255, 0.5); backdrop-filter: blur(4px); border: 1px solid rgba(255, 255, 255, 0.8); padding: 5px 16px; border-radius: 30px; color: #003c75; font-weight: 600; font-size: 13px; cursor: pointer; transition: 0.3s; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .info-toggle-btn:hover { background: rgba(255, 255, 255, 0.8); transform: scale(1.05); }
+        
+        .info-dropdown { max-height: 0; overflow: hidden; transition: max-height 0.5s ease-out, opacity 0.4s ease, margin 0.4s ease; opacity: 0; margin-top: 0; }
+        .info-dropdown.open { max-height: 400px; opacity: 1; margin-top: 10px; }
+        .info-content { background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(6px); padding: 15px 20px; border-radius: 15px; border: 1px solid rgba(255, 255, 255, 0.8); text-align: left; font-size: 14px; line-height: 1.6; color: #142d47; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .info-content b { color: #003c75; }
+        .info-content i { color: #666; display: block; margin-top: 8px; font-size: 13px; }
+
+        /* === ФУТЕР === */
+        .footer { margin-top: 10px; text-align: center; font-size: 15px; color: #142d47; border-top: 1px solid rgba(255, 255, 255, 0.6); padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 30px; }
+        .footer a { color: #00366b; text-decoration: none; font-weight: 600; }
+        .footer a:hover { text-decoration: underline; }
+
+        /* === КЕНТЫ === */
+        .kenty { margin-top: 20px; text-align: center; font-size: 16px; color: #004080; font-weight: 600; padding: 15px; background: rgba(255, 255, 255, 0.4); border-radius: 15px; border: 1px solid rgba(255, 255, 255, 0.5); backdrop-filter: blur(4px); }
+        .kenty a { color: #00366b; text-decoration: none; transition: 0.2s; }
+        .kenty a:hover { color: #001f3f; text-decoration: underline; }
+
+        @media (max-width: 700px) {
+            .logo-area h1 { font-size: 48px; }
+            .ad-block { flex-direction: column; text-align: center; gap: 8px; }
+            .photo-item { transform: none !important; width: 150px !important; }
+            .ui-top-right { top: 10px; right: 10px; gap: 8px; }
+            .vista-clock { padding: 5px 15px; font-size: 14px; }
+            .clock-icon { width: 25px; height: 25px; }
+            .mini-cd { width: 80px; height: 80px; }
+            .vista-player { width: 190px; padding: 10px; }
+            input[type="range"].vol-bar { width: 40px; }
+            .floating-icons { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- СЛАЙД-ШОУ ФОНА (ТОЛЬКО 3 КАРТИНКИ) -->
+    <div class="bg-slideshow" id="bgSlideshow">
+        <img src="bg1.jpg" class="bg-slide active" alt="Фон 1">
+        <img src="bg2.jpg" class="bg-slide" alt="Фон 2">
+        <img src="bg3.jpg" class="bg-slide" alt="Фон 3">
+    </div>
+
+    <!-- ПАРЯЩИЕ ИКОНКИ -->
+    <div class="floating-icons">
+        <img src="msdos.png" class="float-icon" alt="MS-DOS">
+        <img src="ie.png" class="float-icon" alt="Internet Explorer">
+        <img src="xp.png" class="float-icon" alt="Windows XP">
+    </div>
+
+    <!-- ПУЗЫРЬКИ -->
+    <div id="bubbles-container"></div>
+
+    <!-- ГАДЖЕТЫ -->
+    <div class="ui-top-right">
+        <div class="vista-clock">
+            <div class="clock-icon"></div>
+            <span id="digital-time">00:00</span>
+        </div>
+        
+        <div class="vista-player">
+            <div class="player-controls-row">
+                <button class="player-btn" onclick="prevTrack()">⏮</button>
+                <button class="player-btn" id="playBtn" onclick="togglePlay()">⏸</button>
+                <button class="player-btn" onclick="nextTrack()">⏭</button>
+                <span class="track-name" id="trackLabel">track1</span>
+            </div>
+            
+            <div class="progress-row">
+                <span class="time-label" id="currentTime">0:00</span>
+                <input type="range" class="seek-bar" id="seekBar" value="0" min="0" max="100" step="0.1">
+                <span class="time-label" id="durationTime">0:00</span>
+            </div>
+
+            <div class="vol-row">
+                <span class="vol-icon">🔊</span>
+                <input type="range" class="vol-bar" id="volumeSlider" min="0" max="1" step="0.01" value="0.5">
+            </div>
+
+            <audio id="bgMusic" loop></audio>
+        </div>
+
+        <div class="mini-cd-wrapper">
+            <div class="mini-cd">
+                <img src="cd.gif" alt="Вращающийся диск">
+            </div>
+        </div>
+    </div>
+
+    <!-- КОНТЕНТ -->
+    <div class="glass-box">
+        <div class="logo-area">
+            <h1>@Xg_lore7</h1>
+            <div class="logo-sub">добро пожаловать на портал нашего тгк!</div>
+        </div>
+
+        <div class="chaotic-grid">
+            <div class="photo-item"><img src="1.jpg" alt=""></div>
+            <div class="photo-item"><img src="2.jpg" alt=""></div>
+            <div class="photo-item"><img src="3.jpg" alt=""></div>
+            <div class="photo-item"><img src="4.jpg" alt=""></div>
+            <div class="photo-item"><img src="5.jpg" alt=""></div>
+            <div class="photo-item"><img src="6.jpg" alt=""></div>
+        </div>
+
+        <div class="ad-block">
+            <div class="ad-text">
+                <h3>AXEON VPN</h3>
+                <p>Макс. скорость, YouTube, Telegram, Discord.</p>
+                <div style="margin-top: 2px;">
+                    <span class="ad-highlight">3 дня бесплатно</span>, затем <strong>от 35 ₽/мес.</strong>
+                </div>
+            </div>
+            <div>
+                <a href="https://t.me/axeonvpn_bot" class="ad-btn" target="_blank">Купить →</a>
+            </div>
+        </div>
+
+        <div class="info-toggle-wrapper">
+            <button class="info-toggle-btn" onclick="toggleInfo()">ⓘ О канале</button>
+            <div class="info-dropdown" id="infoDropdown">
+                <div class="info-content">
+                    <b>Канал был создан в июне 2023</b>, но был пересоздан в августе 2025 по причине сноса аккаунта. Сейчас канал называется <b>@Xg_lore7</b> (ранее Плеер В Кармане).<br>
+                    Канал был создан по моим интересам к электронике 00-х.<br>
+                    <i>Сайт находится на стадии разработки и в будущем будет добавляться информация.</i>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div>сайт принадлежит тг каналу <a href="https://t.me/Xg_lore7" target="_blank">@Xg_lore7</a></div>
+            <div>второй тгк: <a href="https://t.me/xgshop7" target="_blank">t.me/xgshop7</a></div>
+        </div>
+
+        <div class="kenty">
+            кенты: 
+            <a href="https://t.me/Goidagooooida" target="_blank">@Goidagooooida</a> &nbsp; 
+            <a href="https://t.me/Blure1" target="_blank">@Blure1</a> &nbsp; 
+            <a href="https://t.me/say_me_Mishean" target="_blank">@say_me_Mishean</a> &nbsp; 
+            <a href="https://t.me/FGreptor" target="_blank">@FGreptor</a> &nbsp; 
+            <a href="https://t.me/Dite_forsa" target="_blank">@Dite_forsa</a>
+        </div>
+    </div>
+
+    <script>
+        // Часы
+        function updateClock() {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            document.getElementById('digital-time').textContent = `${hours}:${minutes}`;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // Пузырьки
+        const bubbleContainer = document.getElementById('bubbles-container');
+        for (let i = 0; i < 30; i++) {
+            const bubble = document.createElement('div');
+            bubble.classList.add('bubble');
+            const size = Math.random() * 90 + 30;
+            bubble.style.width = `${size}px`;
+            bubble.style.height = `${size}px`;
+            bubble.style.left = `${Math.random() * 100}vw`;
+            const duration = Math.random() * 15 + 15;
+            bubble.style.animationDuration = `${duration}s`;
+            bubble.style.animationDelay = `${Math.random() * 20}s`;
+            bubbleContainer.appendChild(bubble);
+        }
+
+        // Плеер
+        const audio = document.getElementById('bgMusic');
+        const playBtn = document.getElementById('playBtn');
+        const volumeSlider = document.getElementById('volumeSlider');
+        const seekBar = document.getElementById('seekBar');
+        const currentTimeLabel = document.getElementById('currentTime');
+        const durationTimeLabel = document.getElementById('durationTime');
+        const trackLabel = document.getElementById('trackLabel');
+
+        const playlist = [
+            { name: "track1", src: "track1.mp3" },
+            { name: "track2", src: "track2.mp3" },
+            { name: "track3", src: "track3.mp3" }
+        ];
+        let currentTrackIndex = 0;
+        let isPlaying = false;
+
+        function loadTrack(index) {
+            if (index < 0) index = playlist.length - 1;
+            if (index >= playlist.length) index = 0;
+            currentTrackIndex = index;
+            audio.src = playlist[index].src;
+            trackLabel.textContent = playlist[index].name;
+            audio.load();
+            if (isPlaying) {
+                audio.play().catch(e => console.log("Ошибка автоплея трека", e));
+            }
+            seekBar.value = 0;
+            currentTimeLabel.textContent = "0:00";
+            setTimeout(() => {
+                durationTimeLabel.textContent = formatTime(audio.duration) || "0:00";
+            }, 300);
+        }
+
+        function togglePlay() {
+            if (isPlaying) {
+                audio.pause();
+                playBtn.textContent = '▶';
+                isPlaying = false;
+            } else {
+                audio.play();
+                playBtn.textContent = '⏸';
+                isPlaying = true;
+            }
+        }
+
+        function nextTrack() { loadTrack(currentTrackIndex + 1); }
+        function prevTrack() { loadTrack(currentTrackIndex - 1); }
+
+        function formatTime(seconds) {
+            if (isNaN(seconds)) return "0:00";
+            const min = Math.floor(seconds / 60);
+            const sec = Math.floor(seconds % 60);
+            return `${min}:${sec < 10 ? '0' : ''}${sec}`;
+        }
+
+        audio.addEventListener('timeupdate', () => {
+            if (audio.duration) {
+                const percent = (audio.currentTime / audio.duration) * 100;
+                seekBar.value = percent;
+                currentTimeLabel.textContent = formatTime(audio.currentTime);
+                durationTimeLabel.textContent = formatTime(audio.duration);
+            }
+        });
+
+        seekBar.addEventListener('input', () => {
+            const time = (seekBar.value / 100) * audio.duration;
+            audio.currentTime = time;
+        });
+
+        volumeSlider.addEventListener('input', function(e) {
+            audio.volume = e.target.value;
+        });
+
+        loadTrack(0);
+
+        document.addEventListener('click', function initAudio() {
+            if (!isPlaying && audio.src) {
+                audio.volume = volumeSlider.value;
+                audio.play().then(() => {
+                    isPlaying = true;
+                    playBtn.textContent = '⏸';
+                }).catch(() => {});
+                document.removeEventListener('click', initAudio);
+            }
+        });
+
+        function toggleInfo() {
+            const panel = document.getElementById('infoDropdown');
+            panel.classList.toggle('open');
+        }
+
+        // =========================================
+        // ЛОГИКА ПЛАВНОЙ СМЕНЫ ФОНА (3 картинки, 4 минуты)
+        // =========================================
+        const slides = document.querySelectorAll('.bg-slide');
+        let currentSlide = 0;
+        // 240000 миллисекунд = 4 минуты
+        const slideInterval = 240000; 
+
+        function nextSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+
+        setInterval(nextSlide, slideInterval);
+    </script>
+</body>
+</html>
